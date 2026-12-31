@@ -1,0 +1,202 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>New Year Countdown 2027</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-family: Arial, sans-serif;
+  color: white;
+  background: radial-gradient(circle, #302052, #080b20 75%);
+}
+
+.container {
+  width: 95%;
+  max-width: 900px;
+  padding: 25px 10px;
+}
+
+.eyebrow {
+  color: #ffd77a;
+  letter-spacing: 5px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+h1 {
+  font-size: clamp(40px, 8vw, 85px);
+  margin: 25px 0;
+  line-height: 1.1;
+}
+
+.gold { color: #ffd77a; }
+
+.subtitle {
+  color: #b9b9d0;
+  font-size: 18px;
+  margin-bottom: 45px;
+}
+
+.timer {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.unit {
+  background: #ffffff12;
+  border: 1px solid #ffffff30;
+  border-radius: 15px;
+  padding: 25px 12px;
+  flex: 1;
+  max-width: 160px;
+}
+
+.number {
+  font-size: clamp(35px, 7vw, 65px);
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+}
+
+.label {
+  display: block;
+  margin-top: 12px;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #aaaac5;
+}
+
+.message {
+  margin-top: 45px;
+  color: #ffd77a;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.timezone {
+  color: #aaaac5;
+  font-size: 12px;
+  margin-top: 20px;
+}
+
+@media(max-width:480px) {
+  .timer { gap: 6px; }
+  .unit { padding: 20px 3px; }
+  .label { font-size: 9px; letter-spacing: 1px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="eyebrow">
+    THE CELEBRATION STARTS NOW
+  </div>
+
+  <h1>
+    Goodbye <span class="gold" id="oldYear">2026</span>.<br>
+    Hello <span class="gold" id="newYear">2027</span>!
+  </h1>
+
+  <div class="subtitle">
+    A fresh chapter. New memories. Bigger dreams.
+  </div>
+
+  <div class="timer">
+
+    <div class="unit">
+      <div class="number" id="days">00</div>
+      <span class="label">DAYS</span>
+    </div>
+
+    <div class="unit">
+      <div class="number" id="hours">00</div>
+      <span class="label">HOURS</span>
+    </div>
+
+    <div class="unit">
+      <div class="number" id="minutes">00</div>
+      <span class="label">MINUTES</span>
+    </div>
+
+    <div class="unit">
+      <div class="number" id="seconds">00</div>
+      <span class="label">SECONDS</span>
+    </div>
+
+  </div>
+
+  <div class="message" id="message">
+    The final moments of the year are getting closer...
+  </div>
+
+  <div class="timezone" id="timezone"></div>
+
+</div>
+
+<script>
+
+function updateCountdown() {
+
+  const now = new Date();
+
+  // Next local midnight on January 1
+  const year = now.getFullYear() + 1;
+
+  const newYear = new Date(year, 0, 1, 0, 0, 0);
+
+  const remaining = Math.max(0, newYear - now);
+
+  const days = Math.floor(remaining / 86400000);
+  const hours = Math.floor(remaining / 3600000) % 24;
+  const minutes = Math.floor(remaining / 60000) % 60;
+  const seconds = Math.floor(remaining / 1000) % 60;
+
+  document.getElementById("oldYear").textContent = year - 1;
+  document.getElementById("newYear").textContent = year;
+
+  document.getElementById("days").textContent =
+    String(days).padStart(2, "0");
+
+  document.getElementById("hours").textContent =
+    String(hours).padStart(2, "0");
+
+  document.getElementById("minutes").textContent =
+    String(minutes).padStart(2, "0");
+
+  document.getElementById("seconds").textContent =
+    String(seconds).padStart(2, "0");
+
+  document.getElementById("timezone").textContent =
+    "Your local timezone: " +
+    Intl.DateTimeFormat().resolvedOptions().timeZone;
+
+  if (remaining === 0) {
+    document.getElementById("message").textContent =
+      "🎉 HAPPY NEW YEAR " + year + "! 🎉";
+  }
+}
+
+// Start immediately
+updateCountdown();
+
+// Refresh every second
+setInterval(updateCountdown, 1000);
+
+</script>
+
+</body>
+</html>
